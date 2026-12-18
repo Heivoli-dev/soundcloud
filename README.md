@@ -2,19 +2,22 @@
 
 Prototype homebrew natif Wii, gratuit et expérimental. Projet indépendant, sans affiliation à SoundCloud ou Nintendo.
 
-## v0.2 — interface et infrastructure
+## v0.3 — compagnon PC par IP
 
-- Interface claire inspirée des chaînes Wii : cartes arrondies, orange SoundCloud, police libre Nunito, pochettes géométriques et lecteur de démonstration.
-- Pointeur Wiimote, croix directionnelle et clavier virtuel pour rechercher les trois titres locaux.
-- Compilation PowerPC réussie et affichage observé dans Dolphin 2609b sur macOS. Pas encore testé sur une Wii réelle.
-- Relais Node.js : recherche SoundCloud publique expérimentale testée avec succès (20 résultats). La Wii n’est pas encore reliée au relais ; elle affiche uniquement les démos.
-- Aucun streaming audio dans cette version. Le bouton lecture est une simulation explicitement indiquée.
+- La Wii affiche son IP, le port **3211** et un code de connexion à six chiffres.
+- Application compagnon native macOS/Windows : saisie IP + port + code, recherche SoundCloud publique puis envoi de trois titres maximum.
+- Les titres et artistes reçus remplacent les démos dans le lecteur Wii. La sélection depuis le PC est disponible au niveau du protocole.
+- Connexion réelle du moteur compagnon à l’application Wii dans Dolphin vérifiée ; trois vrais résultats SoundCloud reçus et affichés.
+- Connexion au réseau dans un thread séparé ; l’interface reste active. Appairage, session temporaire, reconnexion et expiration.
+- **Aucune lecture audio pour le moment.** Les pochettes sont encore des illustrations et le bouton lecture une simulation.
+
+Voir [le guide du compagnon](companion/README.md). La connexion ne nécessite aucun QR code ni abonnement. Pas encore d’essai sur Wii réelle.
 
 ## Lancer le prototype
 
 Télécharger `soundcloud-wii.zip` depuis les GitHub Releases quand une version est disponible. Extraire à la racine de la carte SD, puis lancer `apps/hn-sound/boot.dol` depuis le Homebrew Channel. Dolphin peut ouvrir directement `boot.dol`.
 
-A : choisir ; + : ouvrir/fermer la recherche ; B : fermer le clavier ; HOME : quitter. `<` efface un caractère. Aucun WAD ou installateur de chaîne n’est fourni.
+A : choisir ; + : filtrer les titres affichés ; **1 : connexion PC** ; **− : nouveau code** sur l’écran de connexion ; B : retour ; HOME : quitter. `<` efface un caractère. Aucun WAD ou installateur de chaîne n’est fourni.
 
 ## Relais gratuit sur son PC
 
@@ -30,7 +33,7 @@ Par défaut : mode démo sur `http://127.0.0.1:3210`. Routes :
 
 - `/v1/health` : état et mode actif ;
 - `/v1/search?q=ambient` : recherche ;
-- `/v1/updates?current=0.2.0` : dernière version stable publiée sur GitHub ;
+- `/v1/updates?current=0.3.0` : dernière version stable publiée sur GitHub ;
 - `/v1/playback/:id` : 501, lecture non implémentée.
 
 Pour le connecteur expérimental gratuit :
@@ -49,7 +52,7 @@ Cette configuration est mise en cache une heure. Aucun identifiant de compte, mo
 
 Le mode `official` reste optionnel et demande ses propres variables `SC_CLIENT_ID` / `SC_CLIENT_SECRET`. Ne jamais les publier. Aucune souscription nécessaire pour développer le prototype et tester le mode expérimental.
 
-Le relais écoute uniquement sur l’ordinateur local. GitHub héberge le code, la configuration et les versions ; il n’héberge pas un serveur audio permanent. L’accès depuis la Wii, l’appairage réseau et le streaming restent à développer.
+Le relais Node reste un outil de développement local optionnel. Le compagnon PC réalise maintenant directement la recherche et se connecte au serveur local de la Wii. GitHub héberge le code, la configuration et les versions ; il n’héberge pas un serveur audio permanent. Le streaming reste à développer.
 
 ## Synchronisation Sound3DS sur GitHub
 
@@ -87,6 +90,7 @@ Les tests :
 
 ```sh
 node --test tests/*.test.mjs
+python -m unittest discover -s tests -p 'test_companion.py' -v
 cc -std=c11 -Wall -Wextra -Werror tests/model.c wii/source/model.c -o /tmp/model-test
 /tmp/model-test
 ```

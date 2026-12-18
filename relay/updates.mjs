@@ -1,5 +1,5 @@
 export const REPOSITORY='Heivoli-dev/soundcloud';
-export const VERSION='0.2.0';
+export const VERSION='0.3.0';
 export function compareVersions(a,b) {
  const parse=s=>{if(!/^\d+\.\d+\.\d+$/.test(s)) throw new Error('invalid_version');return s.split('.').map(Number);};
  const av=parse(a),bv=parse(b);for(let i=0;i<3;i++) if(av[i]!==bv[i]) return av[i]>bv[i]?1:-1;return 0;

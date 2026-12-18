@@ -6,3 +6,8 @@ dist/
 .cache/
 *.new
 .DS_Store
+__pycache__/
+*.pyc
+companion/dist/
+companion/build/
+companion/*.spec

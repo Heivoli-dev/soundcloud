@@ -1,11 +1,11 @@
-# Compilation v0.2.0
+# Compilation v0.3.0 — 18 décembre 2026
 
-18 décembre 2026. Compilation devkitPPC r51 / GCC 16.2.0, libogc 3.2.1, GRRLIB a426e6170cbd9a4a69851a705637d753a09f8294. Police Nunito embarquée.
+Exécutable Wii compilé avec devkitPPC r51 / GCC 16.2.0, libogc 3.2.1 et GRRLIB a426e6170cbd9a4a69851a705637d753a09f8294.
 
-DOL : 1790912 octets. SHA-256 : `f1d892186706fd95989abb217702c144abf3c8220bc3aa36cd1fe0d18e065175`. Point d’entrée : `0x80003f00`. Format et sections contrôlés par scripts/update-sd.mjs.
+DOL : 1847168 octets. SHA-256 : `258be184f1e4e60ee6fabb69c325b954caf6a4208cab844b5a33abc3a6200691`. Point d’entrée : `0x80003f00`. Format et sections contrôlés par l’outil de préparation des versions.
 
-Nouvelle interface affichée dans Dolphin 2609b (Metal / macOS). Recherche distante vérifiée côté relais : 20 résultats pour ambient. Aucune lecture audio ni connexion réseau de la Wii. Pas de test sur Wii réelle.
+Connexion par IP, port et code effectivement testée avec le binaire Wii dans Dolphin 2609b ; trois titres et artistes réels reçus et affichés après une recherche SoundCloud côté PC. Pas d’essai sur Wii réelle. Pas encore d’audio.
 
-11 tests Node réussis ; tests C du modèle réussis. Workflows GitHub et installateur SD PC préparés.
+11 tests Node réussis, 6 tests Python réussis, assertions C du modèle et du protocole réussies. Les tests Python compilent et lancent le même serveur C en mode hôte, puis vérifient l’appairage, les erreurs, le transfert et la déconnexion.
 
-Chaîne installée localement dans work/wii-toolchain, sans modification de /opt/devkitpro. Paquets vérifiés avec les SHA-256 du catalogue devkitPro signé, récupérés dans l’archive publique de secours car le serveur officiel répondait 403.
+Compagnon macOS Apple Silicon empaqueté avec Python 3.13, Tk 8.6 et PyInstaller 6.22.3. Configuration TLS certifi embarquée. Signature locale de développement vérifiée ; aucune notarisation payante.

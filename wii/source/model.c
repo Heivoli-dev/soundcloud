@@ -1,18 +1,28 @@
 #include "model.h"
 #include <string.h>
 #include <ctype.h>
-const Track tracks[HN_TRACKS]={{"Aero Morning","HN Demo"},{"Ocean Glass","HN Demo"},{"Wii Dreams","HN Demo"}};
+Track tracks[HN_TRACKS]={{"Aero Morning","HN Demo","demo-aero"},{"Ocean Glass","HN Demo","demo-ocean"},{"Wii Dreams","HN Demo","demo-wii"}};
+int track_count=HN_TRACKS;
 void model_init(Model *m) { memset(m,0,sizeof(*m)); }
+void model_set_library(Model *m,const Track *incoming,int count) {
+ if(count<0 || count>HN_TRACKS) return;
+ memset(tracks,0,sizeof(tracks));
+ if(count) memcpy(tracks,incoming,(size_t)count*sizeof(Track));
+ for(int i=0;i<count;i++) { tracks[i].title[95]=0;tracks[i].artist[63]=0;tracks[i].id[63]=0; }
+ if(!count) memcpy(tracks[0].title,"Aucun titre",12);
+ track_count=count;model_init(m);
+}
 int model_matches(const Model *m,int i) {
  char hay[128],needle[33]; unsigned j;
- if(i<0 || i>=HN_TRACKS) return 0;
+ if(i<0 || i>=track_count) return 0;
  for(j=0;tracks[i].title[j] && j<127;j++) hay[j]=(char)tolower((unsigned char)tracks[i].title[j]);
  hay[j]=0;
  for(j=0;m->query[j] && j<32;j++) needle[j]=(char)tolower((unsigned char)m->query[j]);
  needle[j]=0; return strstr(hay,needle)!=0;
 }
 void model_move(Model *m,int delta) {
- int i; for(i=0;i<HN_TRACKS;i++) { m->selected=(m->selected+delta+HN_TRACKS)%HN_TRACKS; if(model_matches(m,m->selected)) break; }
+ if(!track_count) {m->selected=0;m->playing=0;return;}
+ int i; for(i=0;i<track_count;i++) { m->selected=(m->selected+delta+track_count)%track_count; if(model_matches(m,m->selected)) break; }
  m->playing=0;
 }
 void model_activate(Model *m) { if(model_matches(m,m->selected)) m->playing=!m->playing; }

@@ -1,25 +1,13 @@
-# État de faisabilité — 18 décembre 2026
+# Faisabilité v0.3 — 18 décembre 2026
 
-La v0.2 compile pour la Wii et s’affiche dans Dolphin. UI native GRRLIB, police Nunito, saisie locale par Wiimote. La console n’est pas encore reliée au réseau.
+Le compagnon desktop effectue la recherche SoundCloud via la configuration publique synchronisée depuis les informations utilisées par Sound3DS. La recherche retourne vingt résultats. Il envoie jusqu’à trois métadonnées de titres au serveur local ouvert par l’application Wii.
 
-La recherche réelle via le relais expérimental a renvoyé 20 résultats pour « ambient ». Le client_id de départ dans Sound3DS répondait 401. Le script a récupéré un identifiant public à partir des ressources du site, puis vérifié une recherche avant d’enregistrer `config/sound3ds.json`.
+Le flux a été vérifié avec l’exécutable Wii dans Dolphin 2609b : adresse IPv4 et code affichés, appairage par IP/port/code, puis réception et affichage de trois vrais résultats SoundCloud. Le serveur C a aussi été testé en compilation hôte POSIX avec le même protocole.
 
-La source Sound3DS inspectée est fixée dans la configuration par son SHA de commit et son empreinte de fichier. Il s’agit d’une API web non officielle, distincte de l’API publique documentée. La synchronisation automatique n’est pas une garantie de fonctionnement ou une autorisation du service. Le renouvellement des identifiants de compte, les titres privés, les restrictions Go+ et le téléchargement de musique sont hors du périmètre implémenté.
+Un détail de compatibilité IOS/Dolphin a été corrigé : la création du socket utilise IPPROTO_IP (protocole par défaut) comme l’exemple officiel libogc, plutôt qu’un protocole TCP explicite.
 
-## Ce qui est encore à faire
+Le compagnon est une application Python/Tk autonome une fois empaquetée avec PyInstaller ; aucun Node.js requis. Le paquet local macOS Apple Silicon a été ouvert et inspecté. Les paquets macOS et Windows sont également prévus dans GitHub Actions. Pas encore d’essai sur Wii réelle ou de contrôle manuel d’un paquet Windows.
 
-- Client réseau Wii asynchrone, configuration du relais et appairage.
-- Recherche distante dans l’interface et affichage des pochettes.
-- Vérification des formats audio disponibles et de leurs restrictions, décodeur Wii et tampon borné.
-- Contrôle mémoire et cadence sur Wii réelle.
-- Mise à jour directement depuis la console : téléchargement vérifié, sauvegarde et reprise après coupure.
-- Bannière native de chaîne Wii et son ; aucun WAD prêt à installer.
+La lecture audio, les pochettes réelles, la recherche Internet déclenchée depuis la Wiimote et la mise à jour directement depuis la console restent à développer. Les métadonnées reçues ne prouvent pas qu’un flux est disponible ou autorisé pour chaque piste. Aucune souscription nécessaire pour ce prototype expérimental ; la disponibilité dépend du service web non officiel.
 
-## Sources
-
-https://github.com/PeppiDev/sound3ds
-https://github.com/GRRLIB/GRRLIB
-https://github.com/devkitPro/devkitppc-rules
-https://developers.soundcloud.com/docs/api/register-app.html
-https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions
-https://docs.github.com/en/rest/releases/releases
+Sources : https://github.com/devkitPro/libogc ; https://github.com/devkitPro/wii-examples ; https://github.com/PeppiDev/sound3ds ; https://docs.python.org/3/library/tkinter.html ; https://pyinstaller.org/en/stable/usage.html
