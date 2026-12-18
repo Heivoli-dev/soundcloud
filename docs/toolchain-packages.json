@@ -1,0 +1,128 @@
+[
+  {
+    "name": "devkitppc-cmake",
+    "version": "1.1.4-1",
+    "url": "https://pkg.devkitpro.org/packages/devkitppc-cmake-1.1.4-1-any.pkg.tar.zst",
+    "sha256": "81a82e03a9bf7415c883bea006bfb460dd9d72b5b881c8ce65c59f6ebdbec0be"
+  },
+  {
+    "name": "libogc",
+    "version": "3.2.1-1",
+    "url": "https://pkg.devkitpro.org/packages/libogc-3.2.1-1-any.pkg.tar.zst",
+    "sha256": "2ece827018582723e040247b815e142551c034e12a8808a889923a5481eb7a4b"
+  },
+  {
+    "name": "libfat-ogc",
+    "version": "2.1.0-4",
+    "url": "https://pkg.devkitpro.org/packages/libfat-ogc-2.1.0-4-any.pkg.tar.zst",
+    "sha256": "9fb965672aaa3a82586715aab15ee4a16d3fc8850cbd2bd8cc4868e1c091d1b9"
+  },
+  {
+    "name": "libgxflux",
+    "version": "20230423-3",
+    "url": "https://pkg.devkitpro.org/packages/libgxflux-20230423-3-any.pkg.tar.zst",
+    "sha256": "f982f0165510962d2ed8253c0b8f97374e6f70ef40126d9792525db48b236145"
+  },
+  {
+    "name": "gamecube-tools",
+    "version": "1.0.7-1",
+    "url": "https://pkg.devkitpro.org/packages/osx/arm64/gamecube-tools-1.0.7-1-arm64.pkg.tar.zst",
+    "sha256": "7606a26a7f2724a79c611017b6010a93984bce29ae6ef04cf5f141dc57988638"
+  },
+  {
+    "name": "ogc-cmake",
+    "version": "1.3.0-1",
+    "url": "https://pkg.devkitpro.org/packages/ogc-cmake-1.3.0-1-any.pkg.tar.zst",
+    "sha256": "23cae65b678e131c0a8f2e86e92c915ce8d5d401341deb2af161b5ac3bb5f785"
+  },
+  {
+    "name": "ppc-pkg-config",
+    "version": "0.28-5",
+    "url": "https://pkg.devkitpro.org/packages/ppc-pkg-config-0.28-5-any.pkg.tar.xz",
+    "sha256": "224ad933a342f2b94c01397e208c8e65194c3b8a7d3fa96026906fab7a043e9f"
+  },
+  {
+    "name": "wii-pkg-config",
+    "version": "0.28-5",
+    "url": "https://pkg.devkitpro.org/packages/wii-pkg-config-0.28-5-any.pkg.tar.xz",
+    "sha256": "397e83a5c08d393beb68eab383aad4519ebb73444efffd40f265825d3c22d83f"
+  },
+  {
+    "name": "wii-cmake",
+    "version": "1.0.1-1",
+    "url": "https://pkg.devkitpro.org/packages/wii-cmake-1.0.1-1-any.pkg.tar.zst",
+    "sha256": "fb61c7ea981bc701806eec2ff5a693ba4b14087bc891be9fc51bca4d6bcec73c"
+  },
+  {
+    "name": "devkitppc-binutils",
+    "version": "2.47-2",
+    "url": "https://pkg.devkitpro.org/packages/osx/arm64/devkitppc-binutils-2.47-2-arm64.pkg.tar.zst",
+    "sha256": "3172743fcf4faf0343fd20b64ca3422f31009f9b4f91fae34a55ce40018ae431"
+  },
+  {
+    "name": "devkitppc-mn10200-binutils",
+    "version": "2.24-3",
+    "url": "https://pkg.devkitpro.org/packages/osx/arm64/devkitppc-mn10200-binutils-2.24-3-arm64.pkg.tar.zst",
+    "sha256": "bae625fdc8defa496b6706a37981f6c600fefc6a4225dc235a20aec08b63c365"
+  },
+  {
+    "name": "devkitppc-newlib",
+    "version": "4.6.0.20260123-4",
+    "url": "https://pkg.devkitpro.org/packages/devkitppc-newlib-4.6.0.20260123-4-any.pkg.tar.zst",
+    "sha256": "2c5277c6b07a5558c9fd8e631d958c6d7784860aa55f5c320cb51371bc07e21b"
+  },
+  {
+    "name": "devkitppc-gcc",
+    "version": "16.2.0-1",
+    "url": "https://pkg.devkitpro.org/packages/osx/arm64/devkitppc-gcc-16.2.0-1-arm64.pkg.tar.zst",
+    "sha256": "69050541ac818d097027c930dd44c4747039f68a7630731233a874664ed2b1b4"
+  },
+  {
+    "name": "devkitPPC",
+    "version": "r51-1",
+    "url": "https://pkg.devkitpro.org/packages/devkitPPC-r51-1-any.pkg.tar.zst",
+    "sha256": "9e0767dbde557728f7ef57e9baec7314f1f71110f4b35d0dd15c34aa56b11307"
+  },
+  {
+    "name": "wii-examples",
+    "version": "20260510-1",
+    "url": "https://pkg.devkitpro.org/packages/wii-examples-20260510-1-any.pkg.tar.zst",
+    "sha256": "56de7e109247519707c612cef155a7559e6a5ce946f80d449c0782aee54248cb"
+  },
+  {
+    "name": "ppc-zlib",
+    "version": "1.3.1-1",
+    "url": "https://pkg.devkitpro.org/packages/ppc-zlib-1.3.1-1-any.pkg.tar.zst",
+    "sha256": "e71d5bb0a61ab99c4b270e0c65bc80ed7d0c4bf1eb45b9c97022824689290e91"
+  },
+  {
+    "name": "ppc-libpng",
+    "version": "1.6.55-1",
+    "url": "https://pkg.devkitpro.org/packages/ppc-libpng-1.6.55-1-any.pkg.tar.zst",
+    "sha256": "daa06cb6db5c64ac699ddf61030bd22eca5613be7eb9c94c5e223568781c9c0a"
+  },
+  {
+    "name": "ppc-brotli",
+    "version": "1.2.0-1",
+    "url": "https://pkg.devkitpro.org/packages/ppc-brotli-1.2.0-1-any.pkg.tar.zst",
+    "sha256": "9ad479e14cbd2acad0d96baf624a4a849a67475df479ccf7add08bc2af793ee2"
+  },
+  {
+    "name": "ppc-bzip2",
+    "version": "1.0.8-2",
+    "url": "https://pkg.devkitpro.org/packages/ppc-bzip2-1.0.8-2-any.pkg.tar.zst",
+    "sha256": "a44162cf9b0cd91fff252e51ba7e9cb05fc6ab24bceee87eea8eafae4a240bf2"
+  },
+  {
+    "name": "ppc-freetype",
+    "version": "2.14.1-1",
+    "url": "https://pkg.devkitpro.org/packages/ppc-freetype-2.14.1-1-any.pkg.tar.zst",
+    "sha256": "95758eac9453d3e1b015cf8f42eb6b01a9de820ccf59f2875f1d566f26ef16c9"
+  },
+  {
+    "name": "ppc-libjpeg-turbo",
+    "version": "3.1.4.1-1",
+    "url": "https://pkg.devkitpro.org/packages/ppc-libjpeg-turbo-3.1.4.1-1-any.pkg.tar.zst",
+    "sha256": "f2165bdf74c1cb1e78b263d5fc7d1d7f31f0fb8c18c36a01c7f1503a7a2cc4d0"
+  }
+]

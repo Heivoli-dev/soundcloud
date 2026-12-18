@@ -1,0 +1,12 @@
+import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {REPOSITORY,VERSION,validateManifest} from '../relay/updates.mjs';
+import {validateDol} from './update-sd.mjs';
+const tag=process.env.RELEASE_TAG||`v${VERSION}`;
+if(tag!==`v${VERSION}`) throw new Error('Tag must match relay/updates.mjs VERSION');
+const bytes=await readFile(new URL('../wii/apps/hn-sound/boot.dol',import.meta.url));validateDol(bytes);
+const manifest=validateManifest({schema:1,repository:REPOSITORY,version:VERSION,asset:'boot.dol',url:`https://github.com/${REPOSITORY}/releases/download/${tag}/boot.dol`,size:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')});
+await mkdir(new URL('../dist/',import.meta.url),{recursive:true});
+await copyFile(new URL('../wii/apps/hn-sound/boot.dol',import.meta.url),new URL('../dist/boot.dol',import.meta.url));
+await writeFile(new URL('../dist/update.json',import.meta.url),JSON.stringify(manifest,null,2)+'\n');
+console.log('Release prepared: '+tag);

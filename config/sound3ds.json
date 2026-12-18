@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "upstream": "PeppiDev/sound3ds",
+  "commit": "a626bdb95ace09f3c1543fbb8d3785f7784b91cf",
+  "sourcePath": "source/network.c",
+  "sourceSha256": "990cea7706117234d57469d2aafd2431dc05600ce9320ed743d7c69a2f1b1285",
+  "clientId": "wWpjnJprPZHR7iMxKjkXiVEcOEGPrC6t",
+  "apiBase": "https://api-v2.soundcloud.com",
+  "searchPath": "/search/tracks",
+  "clientIdSource": "soundcloud-public-web",
+  "checkedAt": "2026-12-18T17:53:44.707Z"
+}

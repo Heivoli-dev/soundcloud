@@ -1,0 +1,8 @@
+wii/build/
+wii/apps/hn-sound/boot.dol
+.env
+node_modules/
+dist/
+.cache/
+*.new
+.DS_Store

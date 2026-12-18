@@ -1,0 +1,63 @@
+name: Test, build and release Wii
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test tests/*.test.mjs
+      - run: cc -std=c11 -Wall -Wextra -Werror tests/model.c wii/source/model.c -o /tmp/model-test && /tmp/model-test
+  build:
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Compile with the official devkitPro image
+        run: |
+          docker run --rm -v "$PWD:/src" -w /src devkitpro/devkitppc:latest bash -euc '
+            git clone https://github.com/GRRLIB/GRRLIB.git /tmp/grrlib
+            git -C /tmp/grrlib checkout a426e6170cbd9a4a69851a705637d753a09f8294
+            make -C /tmp/grrlib/GRRLIB -j2 all
+            make -C /tmp/grrlib/GRRLIB install
+            make -C wii
+          '
+      - name: Prepare verified update manifest
+        env:
+          RELEASE_TAG: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || '' }}
+        run: node scripts/package-release.mjs
+      - name: Package Homebrew Channel folder
+        run: |
+          mkdir -p dist/sd/apps/hn-sound
+          cp wii/apps/hn-sound/boot.dol wii/apps/hn-sound/meta.xml wii/apps/hn-sound/version.json dist/sd/apps/hn-sound/
+          cp -R docs/licenses dist/sd/licenses
+          cd dist/sd
+          zip -r ../soundcloud-wii.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: soundcloud-wii-prototype
+          path: |
+            dist/boot.dol
+            dist/update.json
+            dist/soundcloud-wii.zip
+      - name: Publish tagged release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/boot.dol dist/update.json dist/soundcloud-wii.zip --verify-tag --title "SoundCloud Wii $GITHUB_REF_NAME" --generate-notes
