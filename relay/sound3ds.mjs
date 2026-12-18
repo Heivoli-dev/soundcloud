@@ -19,7 +19,7 @@ export function createSound3dsProvider({fetcher=fetch,configPath=new URL('../con
    let config;
    if(remoteConfigUrl) {
     const u=new URL(remoteConfigUrl);
-    if(u.origin!=='https://raw.githubusercontent.com' || !/^\/Heivoli-dev\/soundcloud-wii\/main\/config\/sound3ds.json$/.test(u.pathname)) throw new Error('untrusted_config_url');
+    if(u.origin!=='https://raw.githubusercontent.com' || !/^\/Heivoli-dev\/soundcloud\/main\/config\/sound3ds.json$/.test(u.pathname)) throw new Error('untrusted_config_url');
     const response=await fetcher(u,{signal:AbortSignal.timeout(10000)});
     if(!response.ok) throw new Error('config_unavailable');
     config=validateConfig(await response.json());

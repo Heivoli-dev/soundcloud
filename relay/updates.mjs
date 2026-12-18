@@ -1,4 +1,4 @@
-export const REPOSITORY='Heivoli-dev/soundcloud-wii';
+export const REPOSITORY='Heivoli-dev/soundcloud';
 export const VERSION='0.2.0';
 export function compareVersions(a,b) {
  const parse=s=>{if(!/^\d+\.\d+\.\d+$/.test(s)) throw new Error('invalid_version');return s.split('.').map(Number);};

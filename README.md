@@ -42,7 +42,7 @@ HN_MODE=sound3ds node server.mjs
 Le connecteur lit `config/sound3ds.json`, vérifié par le script de synchronisation. Pour récupérer automatiquement la configuration publiée sur GitHub sans redémarrer le relais :
 
 ```sh
-HN_MODE=sound3ds HN_SOUND3DS_CONFIG_URL=https://raw.githubusercontent.com/Heivoli-dev/soundcloud-wii/main/config/sound3ds.json node server.mjs
+HN_MODE=sound3ds HN_SOUND3DS_CONFIG_URL=https://raw.githubusercontent.com/Heivoli-dev/soundcloud/main/config/sound3ds.json node server.mjs
 ```
 
 Cette configuration est mise en cache une heure. Aucun identifiant de compte, mot de passe ou jeton personnel n’est utilisé. La recherche dépend de l’API du site web, non officielle et sans garantie de disponibilité. Les restrictions d’accès des titres restent applicables. Aucun accès aux contenus privés, contournement Go+, récupération de compte ou téléchargement de musique.
