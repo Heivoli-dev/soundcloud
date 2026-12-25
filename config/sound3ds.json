@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "upstream": "PeppiDev/sound3ds",
-  "commit": "a626bdb95ace09f3c1543fbb8d3785f7784b91cf",
+  "commit": "4496caddbf7f1ee842830101be6e5568ea779d3f",
   "sourcePath": "source/network.c",
-  "sourceSha256": "990cea7706117234d57469d2aafd2431dc05600ce9320ed743d7c69a2f1b1285",
+  "sourceSha256": "4d734b553c9dc498f1301c518eaacd22b92b3e2fd608d173de2e6f6dda725670",
   "clientId": "wWpjnJprPZHR7iMxKjkXiVEcOEGPrC6t",
   "apiBase": "https://api-v2.soundcloud.com",
   "searchPath": "/search/tracks",
   "clientIdSource": "soundcloud-public-web",
-  "checkedAt": "2026-12-18T17:53:44.707Z"
+  "checkedAt": "2026-12-25T06:26:52.633Z"
 }
